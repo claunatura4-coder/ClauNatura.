@@ -1,0 +1,55 @@
+/* roles.css — Selección de rol */
+.contenedor-roles{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
+.btn-rol{display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;border:2px solid var(--gris-md);border-radius:var(--radio-lg);background:var(--gris-cl);cursor:pointer;transition:var(--trans);text-align:left;width:100%;font-family:inherit}
+.btn-rol:hover,.btn-rol.activo{transform:translateY(-2px);box-shadow:var(--sombra-sm)}
+.btn-rol.admin:hover,.btn-rol.activo.admin{border-color:var(--azul-medio);background:var(--azul-claro)}
+.btn-rol.vendedor:hover,.btn-rol.activo.vendedor{border-color:var(--teal);background:#E0F2FE}
+.btn-rol.inventario:hover,.btn-rol.activo.inventario{border-color:var(--naranja);background:#FEF3E2}
+.rol-ico{font-size:1.6rem;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--gris-md)}
+.rol-info{flex:1}
+.rol-nombre{font-size:.95rem;font-weight:700;color:var(--texto);display:block}
+.rol-desc{font-size:.78rem;color:var(--gris-txt);display:block;margin-top:.1rem}
+.rol-flecha{font-size:1rem;color:var(--gris-txt);transition:var(--trans)}
+.btn-rol:hover .rol-flecha{transform:translateX(4px);color:var(--azul-medio)}
+/* pin.css */
+.pin-header{text-align:center;margin-bottom:1.4rem}
+.badge-rol-pin{display:inline-block;padding:.3rem .85rem;border-radius:20px;font-size:.8rem;font-weight:700;color:#fff;margin-bottom:.7rem}
+.pin-header h2{font-size:1.1rem;color:var(--azul-oscuro)}
+.pin-header p{font-size:.83rem;color:var(--gris-txt);margin-top:.2rem}
+.pin-pantalla{display:flex;justify-content:center;gap:.8rem;margin:1.3rem 0;height:18px;align-items:center}
+.pin-punto{width:13px;height:13px;border-radius:50%;border:2px solid var(--gris-md);background:transparent;transition:var(--trans)}
+.pin-punto.activo{background:var(--azul-medio);border-color:var(--azul-medio);transform:scale(1.15)}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.9rem 0 1.2rem}
+.tecla{aspect-ratio:1;border:1.5px solid var(--gris-md);border-radius:var(--radio-lg);background:var(--gris-cl);font-size:1.25rem;font-weight:700;color:var(--texto);cursor:pointer;transition:var(--trans);display:flex;align-items:center;justify-content:center;user-select:none;font-family:inherit}
+.tecla:hover{background:var(--azul-claro);border-color:var(--azul-medio)}
+.tecla:active{transform:scale(.92);background:var(--azul-medio);color:#fff;border-color:var(--azul-medio)}
+.tecla.tecla-borrar{font-size:.95rem;color:var(--rojo);border-color:#FECACA;background:#FEF2F2}
+.tecla.tecla-borrar:hover{background:#FEE2E2;border-color:var(--rojo)}
+.tecla.tecla-vacia{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+.btn-ingresar{width:100%;padding:.8rem;border:none;border-radius:var(--radio-lg);background:var(--azul-medio);color:#fff;font-size:.97rem;font-weight:700;cursor:pointer;transition:var(--trans);font-family:inherit}
+.btn-ingresar:hover{background:var(--azul-oscuro)}
+.btn-ingresar:active{transform:scale(.98)}
+.btn-ingresar:disabled{background:var(--gris-md);color:var(--gris-txt);cursor:not-allowed}
+.intentos-info{font-size:.77rem;color:var(--rojo);margin-top:.5rem;text-align:center}
+.link-volver{display:inline-flex;align-items:center;gap:.3rem;margin-top:.9rem;font-size:.83rem;color:var(--gris-txt);transition:var(--trans)}
+.link-volver:hover{color:var(--azul-medio)}
+/* menu de inicio */
+.pagina-menu-inicio{min-height:100vh;background:var(--gris-cl);display:flex;flex-direction:column}
+.menu-header{background:var(--azul-oscuro);padding:1rem 1.8rem;display:flex;align-items:center;justify-content:space-between}
+.menu-logo{display:flex;align-items:center;gap:.6rem;color:#fff}
+.menu-logo .ico{font-size:1.4rem}.menu-logo .txt{font-size:1.2rem;font-weight:700}
+.menu-usuario{display:flex;align-items:center;gap:.9rem}
+.badge-rol-menu{padding:.28rem .8rem;border-radius:20px;font-size:.75rem;font-weight:700;color:#fff}
+.nombre-menu{font-size:.87rem;color:rgba(255,255,255,.8)}
+.btn-salir{padding:.3rem .85rem;border-radius:var(--radio);background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:.8rem;font-weight:600;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:var(--trans)}
+.btn-salir:hover{background:rgba(255,255,255,.22);color:#fff}
+.menu-body{flex:1;max-width:860px;margin:0 auto;padding:2.5rem 1.5rem;width:100%}
+.menu-bienvenida{margin-bottom:2.2rem}
+.menu-bienvenida h1{color:var(--azul-oscuro)}
+.menu-bienvenida p{color:var(--gris-txt);margin-top:.3rem}
+.grid-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.tarjeta-mod{background:#fff;border-radius:var(--radio-lg);padding:1.8rem 1.4rem;text-align:center;border:2px solid transparent;box-shadow:var(--sombra-sm);transition:var(--trans);display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.tarjeta-mod:hover{transform:translateY(-3px);box-shadow:var(--sombra-md);border-color:var(--azul-medio)}
+.tarjeta-mod .mod-ico{font-size:2.3rem}
+.tarjeta-mod .mod-titulo{font-size:.97rem;font-weight:700;color:var(--azul-oscuro)}
+.tarjeta-mod .mod-desc{font-size:.78rem;color:var(--gris-txt);line-height:1.4}

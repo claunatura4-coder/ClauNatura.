@@ -1,0 +1,187 @@
+/* ═══════════════════════════════════════════════════
+   estilos.css — Sistema Claunatura (tema verde natural)
+   ═══════════════════════════════════════════════════ */
+:root{
+  /* Paleta principal — verdes naturales */
+  --v1:#1B4332;   /* verde oscuro */
+  --v2:#2D6A4F;   /* verde medio */
+  --v3:#52B788;   /* verde claro */
+  --vs:#D8F3DC;   /* verde muy suave (fondos) */
+  --vss:#F0FAF2;  /* verde casi blanco */
+
+  /* Café / tierra para inventario */
+  --cafe:#6B4226;
+  --cafe-s:#F5EBE0;
+
+  /* Azul para ventas/pagos */
+  --azul:#1E6091;
+  --azul-s:#E8F4FD;
+
+  /* Neutros */
+  --blanco:#FFFFFF;
+  --gris-cl:#F4F7F4;
+  --gris-md:#DDE5DD;
+  --gris-txt:#5A7A5A;
+  --texto:#1A2E1A;
+
+  /* Semánticos */
+  --verde:var(--v2);
+  --verde-claro:var(--vs);
+  --verde-oscuro:var(--v1);
+  --rojo:#DC2626;
+  --rojo-claro:#FEF2F2;
+  --amarillo:#D97706;
+  --amarillo-cl:#FEF3C7;
+
+  /* Aliases para compatibilidad con archivos existentes */
+  --azul-oscuro:var(--v1);
+  --azul-medio:var(--v2);
+  --azul-claro:var(--vs);
+  --azul-acento:var(--v3);
+  --teal:var(--v2);
+  --naranja:var(--cafe);
+  --naranja-oscuro:var(--cafe);
+
+  --sombra-sm:0 1px 4px rgba(0,0,0,.08);
+  --sombra-md:0 4px 16px rgba(0,0,0,.11);
+  --radio:10px;--radio-lg:16px;
+  --trans:all .18s ease;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--gris-cl);color:var(--texto);min-height:100vh;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+h1{font-size:1.6rem;font-weight:700}
+h2{font-size:1.2rem;font-weight:600}
+h3{font-size:1rem;font-weight:600}
+p{font-size:.93rem}
+
+/* ── Layout ───────────────────────────────────────── */
+.layout{display:flex;min-height:100vh}
+
+/* ── Sidebar ──────────────────────────────────────── */
+.sidebar{width:230px;background:var(--v1);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-logo{padding:1.2rem 1.1rem;display:flex;align-items:center;gap:.55rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.sidebar-logo .ico{font-size:1.3rem}
+.sidebar-logo .txt{color:#fff;font-size:1.05rem;font-weight:700}
+.sidebar-rol{padding:.55rem 1.1rem;font-size:.68rem;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em}
+.sidebar nav{flex:1;padding:.3rem 0}
+.sidebar nav a{display:flex;align-items:center;gap:.65rem;padding:.6rem 1.1rem;color:rgba(255,255,255,.7);font-size:.86rem;transition:var(--trans);border-left:3px solid transparent}
+.sidebar nav a:hover,.sidebar nav a.activo{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--v3)}
+.sidebar nav a .nav-ico{font-size:.95rem;width:18px;text-align:center}
+.sidebar-footer{padding:.9rem 1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+.sidebar-footer a{display:flex;align-items:center;gap:.45rem;color:rgba(255,255,255,.5);font-size:.8rem;transition:var(--trans)}
+.sidebar-footer a:hover{color:#fff}
+
+/* ── Contenido ────────────────────────────────────── */
+.main-content{flex:1;display:flex;flex-direction:column;overflow-x:hidden;min-width:0}
+.topbar{background:#fff;padding:.8rem 1.6rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--gris-md);box-shadow:var(--sombra-sm);gap:.5rem;flex-wrap:wrap}
+.topbar h1{font-size:1.1rem;color:var(--v1)}
+.topbar-right{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.badge-usuario{font-size:.75rem;padding:.22rem .7rem;border-radius:20px;font-weight:700;color:#fff}
+.main-body{flex:1;padding:clamp(1rem,3vw,1.6rem)}
+
+/* ── Cards ────────────────────────────────────────── */
+.card{background:#fff;border-radius:var(--radio-lg);box-shadow:var(--sombra-sm);border:1px solid var(--gris-md)}
+.card-header{padding:.9rem 1.3rem;border-bottom:1px solid var(--gris-md);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.card-header h2{font-size:.97rem;color:var(--v1)}
+.card-body{padding:1.3rem}
+
+/* ── Métricas ─────────────────────────────────────── */
+.grid-metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem;margin-bottom:1.2rem}
+.metrica{background:#fff;border-radius:var(--radio);padding:1rem 1.1rem;border:1px solid var(--gris-md);box-shadow:var(--sombra-sm);border-top:3px solid var(--v3)}
+.metrica-label{font-size:.72rem;color:var(--gris-txt);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.metrica-valor{font-size:1.5rem;font-weight:700;color:var(--v1);margin-top:.15rem}
+.metrica-sub{font-size:.72rem;color:var(--gris-txt);margin-top:.1rem}
+
+/* ── Tablas ───────────────────────────────────────── */
+.tabla-contenedor{overflow-x:auto}
+table.tabla{width:100%;border-collapse:collapse;font-size:.86rem}
+table.tabla th{background:var(--v1);color:#fff;padding:.6rem .85rem;text-align:left;font-weight:600;font-size:.78rem;white-space:nowrap}
+table.tabla td{padding:.58rem .85rem;border-bottom:1px solid var(--gris-md);vertical-align:middle}
+table.tabla tr:last-child td{border-bottom:none}
+table.tabla tbody tr:hover{background:var(--vss)}
+
+/* ── Badges ───────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:.22rem;padding:.18rem .6rem;border-radius:20px;font-size:.72rem;font-weight:700}
+.badge-ok        {background:var(--vs);color:var(--v1)}
+.badge-bajo      {background:var(--rojo-claro);color:var(--rojo)}
+.badge-pendiente {background:var(--amarillo-cl);color:var(--amarillo)}
+.badge-pagado    {background:var(--vs);color:var(--v1)}
+.badge-cancelado {background:var(--gris-cl);color:var(--gris-txt)}
+.badge-completado{background:var(--vs);color:var(--v1)}
+.badge-recibida  {background:var(--azul-s);color:var(--azul)}
+
+/* ── Botones ──────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:.32rem;padding:.46rem 1rem;border:none;border-radius:var(--radio);font-size:.85rem;font-weight:600;cursor:pointer;transition:var(--trans);font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-sm{padding:.28rem .7rem;font-size:.76rem}
+.btn-primario  {background:var(--v2);color:#fff}
+.btn-primario:hover{background:var(--v1)}
+.btn-exito     {background:var(--v3);color:var(--v1)}
+.btn-exito:hover{background:var(--v2);color:#fff}
+.btn-peligro   {background:var(--rojo);color:#fff}
+.btn-peligro:hover{background:#A92020}
+.btn-secundario{background:var(--gris-md);color:var(--texto)}
+.btn-secundario:hover{background:#C8D5C8}
+.btn-outline   {background:transparent;border:1.5px solid var(--v2);color:var(--v2)}
+.btn-outline:hover{background:var(--vs)}
+.btn-bloque    {display:block;width:100%;text-align:center}
+
+/* ── Formularios ──────────────────────────────────── */
+.form-grupo{margin-bottom:.9rem}
+.form-grupo label{display:block;font-size:.8rem;font-weight:700;color:var(--v1);margin-bottom:.32rem}
+.form-control{width:100%;padding:.48rem .75rem;border:1.5px solid var(--gris-md);border-radius:var(--radio);font-size:.88rem;font-family:inherit;transition:var(--trans);background:#fff;color:var(--texto)}
+.form-control:focus{outline:none;border-color:var(--v3);box-shadow:0 0 0 3px rgba(82,183,136,.15)}
+.form-control.error{border-color:var(--rojo)}
+.form-hint{font-size:.72rem;color:var(--gris-txt);margin-top:.28rem}
+.form-error{font-size:.72rem;color:var(--rojo);margin-top:.28rem}
+.form-row{display:grid;gap:.9rem;grid-template-columns:1fr 1fr}
+.form-fila-3{grid-template-columns:1fr 1fr 1fr}
+
+/* ── Alertas ──────────────────────────────────────── */
+.alerta{padding:.7rem .95rem;border-radius:var(--radio);font-size:.86rem;margin-bottom:.9rem;border-left:4px solid}
+.alerta-error  {background:var(--rojo-claro);  color:var(--rojo);  border-color:var(--rojo)}
+.alerta-exito  {background:var(--vs);          color:var(--v1);    border-color:var(--v3)}
+.alerta-info   {background:var(--azul-s);      color:var(--azul);  border-color:var(--azul)}
+.alerta-warning{background:var(--amarillo-cl); color:var(--amarillo);border-color:var(--amarillo)}
+
+/* ── Toolbar / buscador ───────────────────────────── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.9rem;margin-bottom:.9rem;flex-wrap:wrap}
+.buscador{display:flex;gap:.45rem;align-items:center}
+.buscador input{padding:.4rem .75rem;border:1.5px solid var(--gris-md);border-radius:var(--radio);font-size:.85rem;font-family:inherit}
+.buscador input:focus{outline:none;border-color:var(--v3)}
+
+/* ── Modal ────────────────────────────────────────── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.oculto{display:none}
+.modal{background:#fff;border-radius:var(--radio-lg);width:100%;max-width:500px;box-shadow:var(--sombra-md);max-height:90vh;overflow-y:auto}
+.modal-header{padding:1rem 1.3rem;border-bottom:1px solid var(--gris-md);display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-size:.97rem;color:var(--v1)}
+.modal-cerrar{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--gris-txt);line-height:1;padding:.1rem .3rem;border-radius:4px}
+.modal-cerrar:hover{color:var(--rojo)}
+.modal-body{padding:1.3rem}
+.modal-footer{padding:.9rem 1.3rem;border-top:1px solid var(--gris-md);display:flex;gap:.6rem;justify-content:flex-end}
+
+/* ── Footer ───────────────────────────────────────── */
+.footer-sistema{text-align:center;padding:.9rem;font-size:.72rem;color:var(--gris-txt);border-top:1px solid var(--gris-md);background:#fff;margin-top:auto}
+
+/* ── Responsive sidebar ───────────────────────────── */
+@media(max-width:700px){
+  .sidebar{width:200px}
+  .main-body{padding:.9rem}
+  .form-row{grid-template-columns:1fr}
+  .form-fila-3{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative;flex-direction:row;flex-wrap:wrap}
+  .sidebar nav{display:flex;flex-direction:row;flex-wrap:wrap;padding:.2rem}
+  .sidebar nav a{padding:.45rem .7rem;border-left:none;border-bottom:2px solid transparent;font-size:.75rem}
+  .sidebar nav a:hover,.sidebar nav a.activo{border-left:none;border-bottom-color:var(--v3)}
+  .sidebar-logo{padding:.7rem 1rem}
+  .sidebar-rol,.sidebar-footer{display:none}
+  .topbar h1{font-size:.95rem}
+}
